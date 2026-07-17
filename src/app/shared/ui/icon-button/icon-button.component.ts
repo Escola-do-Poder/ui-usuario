@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, booleanAttribute, input } from '@angular/core';
 
 type IconButtonVariant = 'primary' | 'ghost' | 'destructive';
 type IconButtonType = 'button' | 'submit' | 'reset';
@@ -10,7 +10,7 @@ type IconButtonType = 'button' | 'submit' | 'reset';
 export class UiIconButtonComponent {
   readonly variant = input<IconButtonVariant>('ghost');
   readonly type = input<IconButtonType>('button');
-  readonly loading = input(false);
-  readonly disabled = input(false);
-  readonly ariaLabel = input('');
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly ariaLabel = input.required<string>();
 }

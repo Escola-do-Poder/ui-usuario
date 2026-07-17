@@ -1,5 +1,21 @@
-<div class="flex gap-2 border-b border-border">
-  @for (tab of tabs(); track tab.value) {
-    <button class="px-3 py-2 text-sm" type="button">{{ tab.label }}</button>
-  }
+<div class="ui-tabs">
+  <div class="ui-tabs__list" role="tablist" [attr.aria-label]="ariaLabel()">
+    @for (tab of tabs(); track tab.value; let index = $index) {
+      <button
+        class="ui-tab"
+        type="button"
+        role="tab"
+        [id]="tabId(tab.value)"
+        [attr.aria-selected]="isSelected(tab.value)"
+        [attr.aria-controls]="panelId(tab.value)"
+        [attr.tabindex]="isSelected(tab.value) ? 0 : -1"
+        [attr.disabled]="tab.disabled ? '' : null"
+        [class.ui-tab--selected]="isSelected(tab.value)"
+        (click)="selectTab(tab.value)"
+        (keydown)="onKeydown($event, index)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
 </div>

@@ -1,13 +1,12 @@
 <button
-  class="inline-flex size-10 items-center justify-center rounded-md border border-border text-sm transition-colors disabled:pointer-events-none disabled:opacity-50"
-  [class.bg-primary]="variant() === 'primary'"
-  [class.text-primary-foreground]="variant() === 'primary'"
-  [class.bg-transparent]="variant() !== 'primary'"
-  [class.hover:bg-accent]="variant() !== 'primary'"
-  [class.text-destructive]="variant() === 'destructive'"
+  class="ui-icon-button"
+  [class.ui-icon-button--primary]="variant() === 'primary'"
+  [class.ui-icon-button--ghost]="variant() === 'ghost'"
+  [class.ui-icon-button--destructive]="variant() === 'destructive'"
   [attr.type]="type()"
   [attr.disabled]="loading() || disabled() ? '' : null"
   [attr.aria-label]="ariaLabel()"
+  [attr.aria-busy]="loading() ? 'true' : null"
 >
   @if (loading()) {
     <span class="size-4 animate-spin rounded-full border-2 border-current border-r-transparent"></span>

@@ -1,1 +1,5 @@
-<div class="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-4"><ng-content /></div>
+<section class="ui-filter-bar" role="search" [attr.aria-label]="ariaLabel()">
+  <div class="ui-filter-bar__content">
+    <ng-content />
+  </div>
+</section>

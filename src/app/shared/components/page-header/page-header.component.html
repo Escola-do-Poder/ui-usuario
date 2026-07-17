@@ -1,10 +1,19 @@
-<header class="space-y-2">
-  <p class="text-sm text-muted-foreground">{{ eyebrow() }}</p>
-  <div class="flex items-center justify-between gap-4">
+<header class="ui-page-header">
+  @if (eyebrow()) {
+    <p class="ui-page-header__eyebrow">{{ eyebrow() }}</p>
+  }
+  <div class="ui-page-header__row">
     <div>
-      <h1 class="text-2xl font-semibold">{{ title() }}</h1>
-      <p class="text-sm text-muted-foreground">{{ description() }}</p>
+      <h1 class="ui-page-header__title">{{ title() }}</h1>
+      @if (description()) {
+        <p class="ui-page-header__description">{{ description() }}</p>
+      }
+      @if (context()) {
+        <p class="ui-page-header__context">{{ context() }}</p>
+      }
     </div>
-    <ng-content select="[actions]" />
+    <div class="ui-page-header__actions">
+      <ng-content select="[actions]" />
+    </div>
   </div>
 </header>

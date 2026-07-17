@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormularioUsuario } from '../formulario/formulario-usuario.component';
 import { Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
@@ -11,7 +11,6 @@ import { DetalharUsuario } from '../detalhar/detalhar-usuario.component';
   ],
   templateUrl: './editar-usuario.component.html',
   styleUrl: './editar-usuario.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditarUsuario extends DetalharUsuario {
   private _router = inject(Router);
@@ -19,7 +18,7 @@ export class EditarUsuario extends DetalharUsuario {
   public editarUsuario(formulario: FormGroup): void {
     this.usuarioService.editarUsuario(this.id(), formulario.getRawValue()).subscribe({
       complete: () => {
-        this._router.navigate(['/usuarios']);
+        this._router.navigate(['/usuarios-perfis']);
       },
     });
   }

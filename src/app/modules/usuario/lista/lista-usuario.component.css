@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.ui-user-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ui-user-content-grid {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+}
+
+.ui-user-content-grid:focus-visible {
+  outline-offset: 6px;
+}
+
+.ui-user-filter__field {
+  display: grid;
+  min-width: min(100%, 20rem);
+  flex: 1 1 18rem;
+  gap: 0.5rem;
+}
+
+.ui-user-filter__field label {
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ui-user-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

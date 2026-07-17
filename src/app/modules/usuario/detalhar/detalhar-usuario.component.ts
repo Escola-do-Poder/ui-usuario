@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormularioUsuario } from '../formulario/formulario-usuario.component';
 import { UsuarioService } from '../services/usuario.service';
 import { Usuario } from '../models/usuario';
@@ -10,7 +10,6 @@ import { Usuario } from '../models/usuario';
   ],
   templateUrl: './detalhar-usuario.component.html',
   styleUrl: './detalhar-usuario.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DetalharUsuario implements OnInit {
   public usuario = signal<Usuario>({
@@ -28,8 +27,6 @@ export class DetalharUsuario implements OnInit {
   public ngOnInit(): void {
     this.usuarioService.buscarUsuario(this.id()).subscribe({
       next: (usuario) => {
-
-      console.log(usuario)
         this.usuario.set(usuario);
       },
     });

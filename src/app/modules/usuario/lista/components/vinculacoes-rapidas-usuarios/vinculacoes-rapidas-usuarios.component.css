@@ -1,3 +1,35 @@
 :host {
-  @apply w-1/4;
+  display: block;
+  min-width: 0;
+}
+
+.ui-quick-links {
+  align-self: start;
+}
+
+.ui-quick-links__title {
+  margin: 0 0 1.25rem;
+  color: var(--color-foreground);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ui-quick-links__details {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1.5rem;
+}
+
+.ui-quick-links__label {
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ui-quick-links__hint {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }

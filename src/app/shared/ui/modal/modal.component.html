@@ -1,5 +1,13 @@
-@if (open()) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-    <div class="w-full max-w-lg rounded-xl bg-card p-6 shadow-xl"><ng-content /></div>
+<dialog
+  #dialog
+  class="ui-dialog"
+  [attr.aria-labelledby]="labelledBy() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  (cancel)="onCancel($event)"
+  (close)="onDialogClosed()"
+  (click)="onBackdropClick($event)"
+>
+  <div class="ui-dialog__surface">
+    <ng-content />
   </div>
-}
+</dialog>

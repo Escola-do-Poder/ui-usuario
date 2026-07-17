@@ -1,81 +1,87 @@
-<section class="rounded-xl border border-border bg-card p-4">
-  <div class="mb-4 flex items-center justify-between gap-3">
-    <h2 class="text-lg font-semibold">Usuários</h2>
-    <button appUiButton variant="ghost" type="button" (click)="recarregarUsuarios()">Recarregar</button>
-  </div>
+<section class="ui-form-section">
+  <app-data-table-toolbar>
+    <h2 class="ui-table-toolbar__title">Usuários</h2>
+    <button appUiButton variant="ghost" size="sm" type="button" (click)="recarregarUsuarios()">Recarregar</button>
+  </app-data-table-toolbar>
 
-  <div class="overflow-hidden rounded-lg border border-border">
-    <table class="w-full text-sm">
-      <thead class="border-b border-border bg-muted/40 text-left text-muted-foreground">
-        <tr>
-          <th class="px-4 py-3 font-medium">Nome</th>
-          <th class="px-4 py-3 font-medium">CPF</th>
-          <th class="px-4 py-3 font-medium">RG</th>
-          <th class="px-4 py-3 font-medium">Ações</th>
-        </tr>
-      </thead>
-      <tbody>
-        @if (carregamentoInicial()) {
-          @for (_ of quantidadeSkeletons; track $index) {
-            <tr class="border-b border-border last:border-0">
-              <td class="px-4 py-3"><app-ui-skeleton width="10rem" /></td>
-              <td class="px-4 py-3"><app-ui-skeleton width="8rem" /></td>
-              <td class="px-4 py-3"><app-ui-skeleton width="6rem" /></td>
-              <td class="px-4 py-3">
-                <div class="flex items-center gap-2">
-                  <app-ui-skeleton width="2rem" height="2rem" />
-                  <app-ui-skeleton width="2rem" height="2rem" />
-                  <app-ui-skeleton width="2rem" height="2rem" />
-                </div>
-              </td>
-            </tr>
+  @if (carregamentoInicial() || usuariosVisiveis().length > 0) {
+    <app-ui-table>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>RG</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (carregamentoInicial()) {
+            @for (_ of quantidadeSkeletons; track $index) {
+              <tr>
+                <td><app-ui-skeleton width="10rem" /></td>
+                <td><app-ui-skeleton width="8rem" /></td>
+                <td><app-ui-skeleton width="6rem" /></td>
+                <td>
+                  <div class="ui-table-actions">
+                    <app-ui-skeleton width="2.25rem" height="2.25rem" />
+                    <app-ui-skeleton width="2.25rem" height="2.25rem" />
+                    <app-ui-skeleton width="2.25rem" height="2.25rem" />
+                  </div>
+                </td>
+              </tr>
+            }
+          } @else {
+            @for (usuario of usuariosVisiveis(); track usuario.id) {
+              <tr>
+                <td>{{ usuario.nome }}</td>
+                <td>{{ usuario.cpf | cpf }}</td>
+                <td>{{ usuario.rg }}</td>
+                <td>
+                  <div class="ui-table-actions">
+                    <a
+                      appUiButton
+                      variant="ghost"
+                      size="sm"
+                      [routerLink]="'/usuarios-perfis/' + usuario.id"
+                      aria-label="Detalhar usuário"
+                    >
+                      <ng-icon name="lucideUserSearch" size="1.125rem"></ng-icon>
+                    </a>
+                    <a
+                      appUiButton
+                      variant="ghost"
+                      size="sm"
+                      [routerLink]="'/usuarios-perfis/' + usuario.id + '/editar'"
+                      aria-label="Editar usuário"
+                    >
+                      <ng-icon name="lucideUserPen" size="1.125rem"></ng-icon>
+                    </a>
+                    <button
+                      appUiButton
+                      variant="destructive"
+                      size="sm"
+                      type="button"
+                      (click)="excluirUsuario(usuario.id)"
+                      aria-label="Deletar usuário"
+                    >
+                      <ng-icon name="lucideTrash2" size="1.125rem"></ng-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
           }
-        } @else {
-          @for (usuario of usuarios(); track usuario.id) {
-            <tr class="border-b border-border last:border-0">
-              <td class="px-4 py-3">{{ usuario.nome }}</td>
-              <td class="px-4 py-3">{{ usuario.cpf | cpf }}</td>
-              <td class="px-4 py-3">{{ usuario.rg }}</td>
-              <td class="px-4 py-3">
-                <div class="flex items-center gap-2">
-                  <a
-                    appUiButton
-                    variant="ghost"
-                    [routerLink]="'/usuarios-perfis/' + usuario.id"
-                    title="Detalhar usuário"
-                  >
-                    <ng-icon name="lucideUserSearch" size="1.25rem"></ng-icon>
-                  </a>
-
-                  <a
-                    appUiButton
-                    variant="ghost"
-                    [routerLink]="'/usuarios-perfis/' + usuario.id + '/editar'"
-                    title="Editar usuário"
-                  >
-                    <ng-icon name="lucideUserPen" size="1.25rem"></ng-icon>
-                  </a>
-
-                  <button
-                    appUiButton
-                    variant="ghost"
-                    class="text-destructive"
-                    type="button"
-                    (click)="excluirUsuario(usuario.id)"
-                    title="Deletar usuário"
-                  >
-                    <ng-icon name="lucideTrash2" size="1.25rem"></ng-icon>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="4" class="px-4 py-10 text-center text-muted-foreground">Sem resultados.</td>
-            </tr>
-          }
-        }
-      </tbody>
-    </table>
-  </div>
+        </tbody>
+      </table>
+    </app-ui-table>
+  } @else {
+    <app-empty-state
+      [title]="filtroNome() ? 'Nenhum usuário encontrado' : 'Nenhum usuário cadastrado'"
+      [description]="filtroNome() ? 'Ajuste o nome informado ou limpe o filtro para ver todos os usuários.' : 'Cadastre um usuário para começar a organizar os acessos do atendimento.'"
+    >
+      <ng-icon icon name="lucideUserSearch" size="1.5rem"></ng-icon>
+      <a actions appUiButton variant="primary" [routerLink]="'/usuarios-perfis/novo'">Novo usuário</a>
+    </app-empty-state>
+  }
 </section>

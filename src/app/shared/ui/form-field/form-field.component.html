@@ -1,5 +1,6 @@
-<div class="space-y-2">
+<div class="ui-form-field" [class.ui-form-field--invalid]="invalid()">
   <ng-content select="label" />
   <ng-content select="[appUiControl]" />
+  <ng-content select="[appUiDescription]" />
   <ng-content select="[appUiMessage]" />
 </div>

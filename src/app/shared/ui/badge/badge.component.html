@@ -1,13 +1,13 @@
 <span
-  class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
-  [class.bg-primary]="variant() === 'default'"
-  [class.text-primary-foreground]="variant() === 'default'"
-  [class.bg-secondary]="variant() === 'secondary'"
-  [class.text-secondary-foreground]="variant() === 'secondary'"
-  [class.bg-emerald-600]="variant() === 'success'"
-  [class.text-white]="variant() === 'success'"
-  [class.bg-destructive]="variant() === 'destructive'"
-  [class.text-destructive-foreground]="variant() === 'destructive'"
+  class="ui-badge"
+  [class.ui-badge--neutral]="tone() === 'neutral'"
+  [class.ui-badge--info]="tone() === 'info'"
+  [class.ui-badge--success]="tone() === 'success'"
+  [class.ui-badge--warning]="tone() === 'warning'"
+  [class.ui-badge--destructive]="tone() === 'destructive'"
 >
+  @if (dot()) {
+    <span class="ui-badge__dot" aria-hidden="true"></span>
+  }
   <ng-content />
 </span>

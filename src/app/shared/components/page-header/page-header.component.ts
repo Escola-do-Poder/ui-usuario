@@ -8,4 +8,5 @@ export class PageHeaderComponent {
   readonly eyebrow = input('');
   readonly title = input('');
   readonly description = input('');
+  readonly context = input('');
 }

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { TabelaUsuariosComponent } from './tabela-usuarios.component';
 
@@ -8,7 +9,8 @@ describe('TabelaUsuariosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TabelaUsuariosComponent]
+      imports: [TabelaUsuariosComponent],
+      providers: [provideRouter([])],
     })
     .compileComponents();
 

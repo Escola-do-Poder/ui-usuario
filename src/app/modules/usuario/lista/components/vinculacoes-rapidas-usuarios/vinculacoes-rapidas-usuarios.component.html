@@ -1,21 +1,18 @@
-<section class="rounded-xl border border-border bg-card p-4">
-  <h2 class="mb-4 text-lg font-semibold">Vinculações rápidas</h2>
+<section class="ui-form-section ui-quick-links">
+  <h2 class="ui-quick-links__title">Vinculações rápidas</h2>
 
-  <label class="mb-2 block text-sm font-medium text-muted-foreground" for="usuario-rapido">
-    Selecionar usuário
-  </label>
-  <select
-    id="usuario-rapido"
-    class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
-  >
-    <option value="">Selecione um usuário</option>
-    @for (opcao of usuariosOptions(); track opcao.value) {
-      <option [value]="opcao.value">{{ opcao.label }}</option>
-    }
-  </select>
+  <app-ui-form-field>
+    <label for="usuario-rapido">Selecionar usuário</label>
+    <select id="usuario-rapido" appUiSelect appUiControl>
+      <option value="">Selecione um usuário</option>
+      @for (opcao of usuariosOptions(); track opcao.value) {
+        <option [value]="opcao.value">{{ opcao.label }}</option>
+      }
+    </select>
+  </app-ui-form-field>
 
-  <div class="mt-6 space-y-3">
-    <p class="text-sm font-medium">Perfis vinculados</p>
-    <p class="text-sm text-muted-foreground">Funcionalidade será migrada em uma etapa posterior.</p>
+  <div class="ui-quick-links__details">
+    <p class="ui-quick-links__label">Perfis vinculados</p>
+    <p class="ui-quick-links__hint">Selecione um usuário para visualizar os perfis vinculados.</p>
   </div>
 </section>

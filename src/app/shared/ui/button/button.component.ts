@@ -1,33 +1,35 @@
-import { Component, computed, input } from '@angular/core';
+import { Directive, booleanAttribute, input } from '@angular/core';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
-type ButtonType = 'button' | 'submit' | 'reset';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'success';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
-@Component({
-  selector: 'app-ui-button, [appUiButton]',
-  templateUrl: './button.component.html',
+@Directive({
+  selector: 'button[appUiButton], a[appUiButton]',
   host: {
-    class:
-      'inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
-    '[class.bg-primary]': `variant() === 'primary'`,
-    '[class.text-primary-foreground]': `variant() === 'primary'`,
-    '[class.bg-secondary]': `variant() === 'secondary'`,
-    '[class.text-secondary-foreground]': `variant() === 'secondary'`,
-    '[class.bg-transparent]': `variant() === 'ghost'`,
-    '[class.text-foreground]': `variant() === 'ghost'`,
-    '[class.hover:bg-accent]': `variant() === 'ghost'`,
-    '[class.text-destructive]': `variant() === 'destructive'`,
-    '[class.border]': `variant() !== 'ghost'`,
-    '[class.border-border]': `variant() !== 'ghost'`,
-    '[attr.type]': 'type()',
+    class: 'ui-button',
+    '[class.ui-button--primary]': `variant() === 'primary'`,
+    '[class.ui-button--secondary]': `variant() === 'secondary'`,
+    '[class.ui-button--ghost]': `variant() === 'ghost'`,
+    '[class.ui-button--destructive]': `variant() === 'destructive'`,
+    '[class.ui-button--success]': `variant() === 'success'`,
+    '[class.ui-button--sm]': `size() === 'sm'`,
+    '[class.ui-button--lg]': `size() === 'lg'`,
     '[attr.disabled]': 'loading() || disabled() ? "" : null',
+    '[attr.aria-busy]': 'loading() ? "true" : null',
+    '[attr.aria-disabled]': 'loading() || disabled() ? "true" : null',
+    '(click)': 'preventDisabledActivation($event)',
   },
 })
 export class UiButtonComponent {
   readonly variant = input<ButtonVariant>('primary');
-  readonly type = input<ButtonType>('button');
-  readonly loading = input(false);
-  readonly disabled = input(false);
+  readonly size = input<ButtonSize>('md');
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
 
-  readonly styleClass = computed(() => this.variant());
+  preventDisabledActivation(event: Event): void {
+    if (this.loading() || this.disabled()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }
 }

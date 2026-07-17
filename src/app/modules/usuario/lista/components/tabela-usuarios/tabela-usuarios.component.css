@@ -1,3 +1,17 @@
 :host {
-  @apply w-3/4;
+  display: block;
+  min-width: 0;
+}
+
+.ui-table-toolbar__title {
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ui-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }

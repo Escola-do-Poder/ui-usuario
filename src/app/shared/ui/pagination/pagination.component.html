@@ -1,5 +1,21 @@
-<nav class="flex items-center justify-between gap-2 text-sm">
-  <button class="rounded-md border border-border px-3 py-2" type="button" [disabled]="page() <= 1">Anterior</button>
-  <span>Página {{ page() }} de {{ totalPages() }}</span>
-  <button class="rounded-md border border-border px-3 py-2" type="button" [disabled]="page() >= totalPages()">Próxima</button>
+<nav class="ui-pagination" aria-label="Paginação">
+  <button
+    class="ui-pagination__button"
+    type="button"
+    [disabled]="page() <= 1"
+    aria-label="Página anterior"
+    (click)="previous()"
+  >
+    Anterior
+  </button>
+  <span aria-live="polite">Página {{ page() }} de {{ totalPages() }}</span>
+  <button
+    class="ui-pagination__button"
+    type="button"
+    [disabled]="page() >= totalPages()"
+    aria-label="Próxima página"
+    (click)="next()"
+  >
+    Próxima
+  </button>
 </nav>

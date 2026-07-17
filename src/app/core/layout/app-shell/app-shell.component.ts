@@ -1,16 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { IsActiveMatchOptions, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideAirplay,
   lucideAlignVerticalJustifyStart,
+  lucideBell,
   lucideBookUser,
   lucideChartColumn,
-  lucideChevronRight,
-  lucideChevronsUpDown,
+  lucideChevronDown,
   lucideHandPlatter,
-  lucideHouse,
-  lucideIdCardLanyard,
   lucideLayoutDashboard,
   lucideLogOut,
   lucidePanelLeft,
@@ -30,18 +28,15 @@ import { UiButtonComponent } from '../../../shared/ui/button/button.component';
   imports: [RouterOutlet, RouterLink, NgIcon, UiButtonComponent],
   styleUrl: './app-shell.component.css',
   templateUrl: './app-shell.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [
     provideIcons({
       lucideAirplay,
       lucideAlignVerticalJustifyStart,
+      lucideBell,
       lucideBookUser,
       lucideChartColumn,
-      lucideChevronRight,
-      lucideChevronsUpDown,
+      lucideChevronDown,
       lucideHandPlatter,
-      lucideHouse,
-      lucideIdCardLanyard,
       lucideLayoutDashboard,
       lucideLogOut,
       lucidePanelLeft,
@@ -54,6 +49,8 @@ import { UiButtonComponent } from '../../../shared/ui/button/button.component';
 })
 export class AppShellComponent {
   public readonly sidebarCollapsed = signal(false);
+  public readonly mobileSidebarOpen = signal(false);
+  public readonly userMenuOpen = signal(false);
   public gruposNavegacao: GrupoNavegacao[] = Navegacao;
 
   private readonly router = inject(Router);
@@ -68,6 +65,22 @@ export class AppShellComponent {
 
   toggleSidebar(): void {
     this.sidebarCollapsed.update(collapsed => !collapsed);
+  }
+
+  toggleMobileSidebar(): void {
+    this.mobileSidebarOpen.update(open => !open);
+  }
+
+  closeMobileSidebar(): void {
+    this.mobileSidebarOpen.set(false);
+  }
+
+  toggleUserMenu(): void {
+    this.userMenuOpen.update(open => !open);
+  }
+
+  closeUserMenu(): void {
+    this.userMenuOpen.set(false);
   }
 
   isRotaAtiva(rota?: string): boolean {

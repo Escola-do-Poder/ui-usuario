@@ -1,43 +1,66 @@
-<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()" class="space-y-6 rounded-xl border border-border bg-card p-6">
-  <div class="space-y-2">
-    <label for="nome" class="text-sm font-medium">Nome</label>
-    <input
-      id="nome"
-      class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
-      type="text"
-      placeholder="Digite seu nome"
-      formControlName="nome"
-    />
-    @if (formulario.get('nome')?.touched && formulario.get('nome')?.invalid) {
-      <p class="text-sm text-destructive">Informe um nome válido.</p>
-    }
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()" class="ui-form-section ui-user-form">
+  <div class="ui-user-form__grid">
+    <app-ui-form-field [invalid]="!!formulario.get('nome')?.touched && !!formulario.get('nome')?.invalid">
+      <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+      <input
+        id="nome"
+        appUiInput
+        appUiControl
+        type="text"
+        placeholder="Digite o nome completo"
+        formControlName="nome"
+        [invalid]="!!formulario.get('nome')?.touched && !!formulario.get('nome')?.invalid"
+        autocomplete="name"
+      />
+      @if (formulario.get('nome')?.touched && formulario.get('nome')?.invalid) {
+        <span appUiMessage>Informe um nome válido.</span>
+      }
+    </app-ui-form-field>
+
+    <app-ui-form-field [invalid]="!!formulario.get('cpf')?.touched && !!formulario.get('cpf')?.invalid">
+      <label for="cpf">CPF <span aria-hidden="true">*</span></label>
+      <input
+        id="cpf"
+        appUiInput
+        appUiControl
+        type="text"
+        placeholder="Digite o CPF"
+        formControlName="cpf"
+        [invalid]="!!formulario.get('cpf')?.touched && !!formulario.get('cpf')?.invalid"
+        autocomplete="off"
+      />
+      @if (formulario.get('cpf')?.touched && formulario.get('cpf')?.invalid) {
+        <span appUiMessage>Informe o CPF.</span>
+      }
+    </app-ui-form-field>
+
+    <app-ui-form-field [invalid]="!!formulario.get('rg')?.touched && !!formulario.get('rg')?.invalid">
+      <label for="rg">RG <span aria-hidden="true">*</span></label>
+      <input
+        id="rg"
+        appUiInput
+        appUiControl
+        type="text"
+        placeholder="Digite o RG"
+        formControlName="rg"
+        [invalid]="!!formulario.get('rg')?.touched && !!formulario.get('rg')?.invalid"
+        autocomplete="off"
+      />
+      @if (formulario.get('rg')?.touched && formulario.get('rg')?.invalid) {
+        <span appUiMessage>Informe o RG.</span>
+      }
+    </app-ui-form-field>
   </div>
 
-  <div class="space-y-2">
-    <label for="cpf" class="text-sm font-medium">CPF</label>
-    <input
-      id="cpf"
-      class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
-      type="text"
-      placeholder="Digite seu CPF"
-      formControlName="cpf"
-    />
-  </div>
-
-  <div class="space-y-2">
-    <label for="rg" class="text-sm font-medium">RG</label>
-    <input
-      id="rg"
-      class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
-      type="text"
-      placeholder="Digite seu RG"
-      formControlName="rg"
-    />
-  </div>
-
-  <div class="flex justify-end gap-3">
+  <div class="ui-user-form__actions">
     <button appUiButton variant="secondary" type="button" [disabled]="carregando()">Cancelar</button>
-    <button appUiButton variant="primary" type="submit" [disabled]="formulario.invalid || modoFormulario() === 'detalhar'">
+    <button
+      appUiButton
+      variant="primary"
+      type="submit"
+      [loading]="carregando()"
+      [disabled]="formulario.invalid || modoFormulario() === 'detalhar'"
+    >
       Salvar
     </button>
   </div>

@@ -1,0 +1,15 @@
+<button
+  class="ui-switch"
+  type="button"
+  role="switch"
+  [attr.aria-checked]="checked()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.disabled]="disabled() ? '' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  (click)="toggle()"
+>
+  <span class="ui-switch__track" aria-hidden="true">
+    <span class="ui-switch__thumb"></span>
+  </span>
+  <span class="ui-switch__content"><ng-content /></span>
+</button>
