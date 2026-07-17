@@ -37,6 +37,11 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+/.agents/
+/openspec/
+/.codex/
+/.opencode/
+/.impeccable/
 
 # System files
 .DS_Store

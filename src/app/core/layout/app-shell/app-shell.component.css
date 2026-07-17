@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.shell-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .shell-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .shell-layout.sidebar-collapsed {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}

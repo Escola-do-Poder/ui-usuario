@@ -8,7 +8,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('./core/layout/sidebar-conteudo/sidebar-conteudo.component').then(c => c.SidebarConteudoComponent),
+    loadComponent: () => import('./core/layout/app-shell/app-shell.component').then(c => c.AppShellComponent),
     children: [
       {
         path: 'usuarios-perfis',

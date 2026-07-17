@@ -1,0 +1,5 @@
+<nav class="flex items-center justify-between gap-2 text-sm">
+  <button class="rounded-md border border-border px-3 py-2" type="button" [disabled]="page() <= 1">Anterior</button>
+  <span>Página {{ page() }} de {{ totalPages() }}</span>
+  <button class="rounded-md border border-border px-3 py-2" type="button" [disabled]="page() >= totalPages()">Próxima</button>
+</nav>

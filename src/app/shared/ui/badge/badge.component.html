@@ -1,0 +1,13 @@
+<span
+  class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+  [class.bg-primary]="variant() === 'default'"
+  [class.text-primary-foreground]="variant() === 'default'"
+  [class.bg-secondary]="variant() === 'secondary'"
+  [class.text-secondary-foreground]="variant() === 'secondary'"
+  [class.bg-emerald-600]="variant() === 'success'"
+  [class.text-white]="variant() === 'success'"
+  [class.bg-destructive]="variant() === 'destructive'"
+  [class.text-destructive-foreground]="variant() === 'destructive'"
+>
+  <ng-content />
+</span>

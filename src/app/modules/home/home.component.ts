@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CardNavegacaoComponent } from '@shared/components/card-navegacao/card-navegacao.component';
 import { CardNavegacao } from '@shared/components/card-navegacao/models/card-navegacao.interface';
-import { generateId } from '@zard-ui/utils/merge-classes';
+import { generateId } from '@shared/utils/id';
 
 @Component({
   selector: 'app-home',

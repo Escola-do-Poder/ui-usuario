@@ -1,17 +1,21 @@
-<z-card [zTitle]="'Vinculações Rápidas'">
-  <z-combobox
-    [options]="usuariosOptions()"
-    placeholder="Selecionar usuário"
-    searchPlaceholder="Buscar usuário"
-    emptyText="Nenhum usuário encontrado."
-  />
+<section class="rounded-xl border border-border bg-card p-4">
+  <h2 class="mb-4 text-lg font-semibold">Vinculações rápidas</h2>
 
-  <div class="flex flex-col gap-6 mt-6 ">
-    <p class="text-sm font-medium leading-none ">
-      Perfis vinculados
-    </p>
+  <label class="mb-2 block text-sm font-medium text-muted-foreground" for="usuario-rapido">
+    Selecionar usuário
+  </label>
+  <select
+    id="usuario-rapido"
+    class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
+  >
+    <option value="">Selecione um usuário</option>
+    @for (opcao of usuariosOptions(); track opcao.value) {
+      <option [value]="opcao.value">{{ opcao.label }}</option>
+    }
+  </select>
 
-
+  <div class="mt-6 space-y-3">
+    <p class="text-sm font-medium">Perfis vinculados</p>
+    <p class="text-sm text-muted-foreground">Funcionalidade será migrada em uma etapa posterior.</p>
   </div>
-
-</z-card>
+</section>

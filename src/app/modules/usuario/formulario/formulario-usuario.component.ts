@@ -1,19 +1,12 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, OnInit, output } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ZardInputDirective } from '@zard-ui/components/input/input.directive';
-import { ZardButtonComponent } from '@zard-ui/components/button/button.component';
 import { ModoFormulario } from '../../../core/types/modo-formulario.type';
 import { Usuario } from '../models/usuario';
-import {ZardFormImports} from '@zard-ui/components/form';
+import { UiButtonComponent } from '../../../shared/ui/button/button.component';
 
 @Component({
   selector: 'app-formulario-usuario',
-  imports: [
-    ReactiveFormsModule,
-    ZardButtonComponent,
-    ZardInputDirective,
-    ZardFormImports
-  ],
+  imports: [ReactiveFormsModule, UiButtonComponent],
   templateUrl: './formulario-usuario.component.html',
   styleUrl: './formulario-usuario.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,18 +15,19 @@ export class FormularioUsuario implements OnInit {
   public modoFormulario = input.required<ModoFormulario>();
   public submeterFormulario = output<FormGroup>();
   public usuario = input<Usuario>();
-
-  public formulario!: FormGroup;
   public carregando = input<boolean>(false);
 
-  private _formBuilder = inject(FormBuilder);
+  public formulario!: FormGroup;
+
+  private readonly _formBuilder = inject(FormBuilder);
 
   constructor() {
     this._criarFormulario();
 
     effect(() => {
-      if (this.usuario()) {
-        this._popularFormulario(this.usuario());
+      const usuario = this.usuario();
+      if (usuario) {
+        this._popularFormulario(usuario);
       }
     });
   }
@@ -63,5 +57,4 @@ export class FormularioUsuario implements OnInit {
   private _popularFormulario(usuario: Usuario | undefined): void {
     this.formulario.patchValue({ ...usuario });
   }
-
 }

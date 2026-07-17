@@ -13,6 +13,7 @@ describe('FormularioUsuario', () => {
     .compileComponents();
 
     fixture = TestBed.createComponent(FormularioUsuario);
+    fixture.componentRef.setInput('modoFormulario', 'editar');
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

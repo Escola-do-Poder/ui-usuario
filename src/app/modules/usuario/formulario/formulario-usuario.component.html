@@ -1,38 +1,44 @@
-<div class="w-full p-16">
-  <form [formGroup]="formulario" (ngSubmit)="aoSubmeter()" class="space-y-6 border rounded-md p-4">
-    <z-form-field>
-      <label z-form-label zRequired>Nome</label>
-      <z-form-control>
-        @let nomeControl = formulario.get('nome');
-        <input z-input type="text" placeholder="Digite seu nome" formControlName="nome"
-               [zStatus]="nomeControl?.invalid && nomeControl?.touched ? 'error' : undefined"/>
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()" class="space-y-6 rounded-xl border border-border bg-card p-6">
+  <div class="space-y-2">
+    <label for="nome" class="text-sm font-medium">Nome</label>
+    <input
+      id="nome"
+      class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
+      type="text"
+      placeholder="Digite seu nome"
+      formControlName="nome"
+    />
+    @if (formulario.get('nome')?.touched && formulario.get('nome')?.invalid) {
+      <p class="text-sm text-destructive">Informe um nome válido.</p>
+    }
+  </div>
 
-        @if (nomeControl?.touched) {
-          @if (nomeControl?.hasError('required')) {
-            <z-form-message zType="error">Campo obrigatório.</z-form-message>
-          }
+  <div class="space-y-2">
+    <label for="cpf" class="text-sm font-medium">CPF</label>
+    <input
+      id="cpf"
+      class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
+      type="text"
+      placeholder="Digite seu CPF"
+      formControlName="cpf"
+    />
+  </div>
 
-          @if (nomeControl?.hasError('pattern')) {
-            <z-form-message zType="error">Apenas letras são permitidas.</z-form-message>
-          }
-        }
-      </z-form-control>
-    </z-form-field>
+  <div class="space-y-2">
+    <label for="rg" class="text-sm font-medium">RG</label>
+    <input
+      id="rg"
+      class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
+      type="text"
+      placeholder="Digite seu RG"
+      formControlName="rg"
+    />
+  </div>
 
-    <z-form-field>
-      <label z-form-label zRequired>CPF</label>
-      <z-form-control>
-        <input z-input type="text" placeholder="Digite seu CPF" formControlName="cpf"/>
-      </z-form-control>
-    </z-form-field>
-
-    <z-form-field>
-      <label z-form-label zRequired>RG</label>
-      <z-form-control>
-        <input z-input type="text" placeholder="Digite seu RG" formControlName="rg"/>
-      </z-form-control>
-    </z-form-field>
-
-    <button z-button zType="default" zFull type="submit" [disabled]="formulario.invalid || this.modoFormulario() === 'detalhar'">Salvar</button>
-  </form>
-</div>
+  <div class="flex justify-end gap-3">
+    <button appUiButton variant="secondary" type="button" [disabled]="carregando()">Cancelar</button>
+    <button appUiButton variant="primary" type="submit" [disabled]="formulario.invalid || modoFormulario() === 'detalhar'">
+      Salvar
+    </button>
+  </div>
+</form>

@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 
 import { ListaUsuario } from './lista-usuario.component';
+import { Usuario, UsuarioSimplificado } from '../models/usuario';
+import { UsuarioService } from '../services/usuario.service';
 
 describe('ListaUsuario', () => {
   let component: ListaUsuario;
@@ -8,7 +12,17 @@ describe('ListaUsuario', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ListaUsuario]
+      imports: [ListaUsuario],
+      providers: [
+        provideRouter([]),
+        {
+          provide: UsuarioService,
+          useValue: {
+            listarUsuarios: () => of([] as Usuario[]),
+            listarUsuariosSimplificado: () => of([] as UsuarioSimplificado[]),
+          },
+        },
+      ],
     })
     .compileComponents();
 

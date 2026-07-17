@@ -1,100 +1,81 @@
-<z-card [zTitle]="'Usuários'">
-  <div class="space-y-4">
-    <div class="overflow-hidden rounded-md border">
-      <table z-table>
-        <thead z-table-header>
-        <tr z-table-row>
-          <th z-table-head>Nome</th>
-          <th z-table-head>CPF</th>
-          <th z-table-head>RG</th>
-          <th z-table-head class="w-16">Ações</th>
+<section class="rounded-xl border border-border bg-card p-4">
+  <div class="mb-4 flex items-center justify-between gap-3">
+    <h2 class="text-lg font-semibold">Usuários</h2>
+    <button appUiButton variant="ghost" type="button" (click)="recarregarUsuarios()">Recarregar</button>
+  </div>
+
+  <div class="overflow-hidden rounded-lg border border-border">
+    <table class="w-full text-sm">
+      <thead class="border-b border-border bg-muted/40 text-left text-muted-foreground">
+        <tr>
+          <th class="px-4 py-3 font-medium">Nome</th>
+          <th class="px-4 py-3 font-medium">CPF</th>
+          <th class="px-4 py-3 font-medium">RG</th>
+          <th class="px-4 py-3 font-medium">Ações</th>
         </tr>
-        </thead>
-        <tbody z-table-body [class]="carregamentoInicial() ? 'mask-b-from-50%' : ''">
-          @if (carregamentoInicial()) {
-            @for (_ of quantidadeSkeletons; track $index) {
-              <tr z-table-row>
-                <td z-table-cell>
-                  <z-skeleton class="w-40 h-5"/>
-                </td>
-
-                <td z-table-cell>
-                  <z-skeleton class="w-30 h-5"/>
-                </td>
-
-                <td z-table-cell>
-                  <z-skeleton class="w-20 h-5"/>
-                </td>
-
-                <td z-table-cell>
-                  <div class="flex items-center gap-2">
-                    <z-skeleton class="size-8 rounded-full"/>
-                    <z-skeleton class="size-8 rounded-full"/>
-                    <z-skeleton class="size-8 rounded-full"/>
-                  </div>
-                </td>
-              </tr>
-            }
-          } @else {
-            @for (usuario of usuarios(); track usuario.id) {
-              <tr z-table-row>
-                <td z-table-cell>
-                  <div>{{ usuario.nome }}</div>
-                </td>
-                <td z-table-cell>
-                  <div>{{ usuario.cpf | cpf }}</div>
-                </td>
-                <td z-table-cell>
-                  <div>{{ usuario.rg }}</div>
-                </td>
-                <td z-table-cell>
-                  <div class="flex items-center gap-2">
-                    <a
-                      z-button
-                      zType="ghost"
-                      [routerLink]="'/usuarios-perfis/' + usuario.id"
-                      title="Detalhar usuário"
-                      zTooltip="Detalhar usuário"
-                    >
-                      <ng-icon name="lucideUserSearch" size="1.25rem"></ng-icon>
-                    </a>
-
-                    <a
-                      z-button
-                      zType="ghost"
-                      [routerLink]="'/usuarios-perfis/' + usuario.id + '/editar'"
-                      title="Editar usuário"
-                      zTooltip="Editar usuário"
-                    >
-                      <ng-icon name="lucideUserPen" size="1.25rem"></ng-icon>
-                    </a>
-
-                    <a
-                      z-button
-                      zType="ghost"
-                      class="text-destructive"
-                      (click)="excluirUsuario(usuario.id)"
-                      title="Deletar usuário"
-                      zTooltip="Deletar usuário"
-                    >
-                      <ng-icon name="lucideTrash2" size="1.25rem"></ng-icon>
-                    </a>
-                  </div>
-                </td>
-              </tr>
-            } @empty {
-              <tr z-table-row>
-                <td z-table-cell [attr.colspan]="4" class="h-24 text-center">
-                  Sem resultados.
-                </td>
-              </tr>
-            }
+      </thead>
+      <tbody>
+        @if (carregamentoInicial()) {
+          @for (_ of quantidadeSkeletons; track $index) {
+            <tr class="border-b border-border last:border-0">
+              <td class="px-4 py-3"><app-ui-skeleton width="10rem" /></td>
+              <td class="px-4 py-3"><app-ui-skeleton width="8rem" /></td>
+              <td class="px-4 py-3"><app-ui-skeleton width="6rem" /></td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <app-ui-skeleton width="2rem" height="2rem" />
+                  <app-ui-skeleton width="2rem" height="2rem" />
+                  <app-ui-skeleton width="2rem" height="2rem" />
+                </div>
+              </td>
+            </tr>
           }
-        </tbody>
-      </table>
-    </div>
+        } @else {
+          @for (usuario of usuarios(); track usuario.id) {
+            <tr class="border-b border-border last:border-0">
+              <td class="px-4 py-3">{{ usuario.nome }}</td>
+              <td class="px-4 py-3">{{ usuario.cpf | cpf }}</td>
+              <td class="px-4 py-3">{{ usuario.rg }}</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <a
+                    appUiButton
+                    variant="ghost"
+                    [routerLink]="'/usuarios-perfis/' + usuario.id"
+                    title="Detalhar usuário"
+                  >
+                    <ng-icon name="lucideUserSearch" size="1.25rem"></ng-icon>
+                  </a>
+
+                  <a
+                    appUiButton
+                    variant="ghost"
+                    [routerLink]="'/usuarios-perfis/' + usuario.id + '/editar'"
+                    title="Editar usuário"
+                  >
+                    <ng-icon name="lucideUserPen" size="1.25rem"></ng-icon>
+                  </a>
+
+                  <button
+                    appUiButton
+                    variant="ghost"
+                    class="text-destructive"
+                    type="button"
+                    (click)="excluirUsuario(usuario.id)"
+                    title="Deletar usuário"
+                  >
+                    <ng-icon name="lucideTrash2" size="1.25rem"></ng-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="px-4 py-10 text-center text-muted-foreground">Sem resultados.</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
   </div>
-  <div card-footer class="flex w-full ">
-    <z-pagination />
-  </div>
-</z-card>
+</section>

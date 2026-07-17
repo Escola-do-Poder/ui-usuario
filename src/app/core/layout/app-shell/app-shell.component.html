@@ -1,0 +1,71 @@
+<div class="min-h-screen bg-background text-foreground">
+  <div class="shell-layout min-h-screen" [class.sidebar-collapsed]="sidebarCollapsed()">
+    <aside class="shell-sidebar border-r border-border bg-card/80 p-4 backdrop-blur">
+      <div class="flex items-center justify-between gap-3 pb-6" [class.justify-center]="sidebarCollapsed()">
+        @if (!sidebarCollapsed()) {
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">Atende+</p>
+            <h1 class="text-lg font-semibold">Painel</h1>
+          </div>
+        }
+        <button
+          appUiButton
+          variant="ghost"
+          type="button"
+          (click)="toggleSidebar()"
+          [attr.aria-expanded]="!sidebarCollapsed()"
+          [attr.aria-label]="sidebarCollapsed() ? 'Expandir navegação' : 'Recolher navegação'"
+        >
+          <ng-icon name="lucidePanelLeft"></ng-icon>
+        </button>
+      </div>
+
+      <nav class="space-y-6">
+        @for (grupo of gruposNavegacao; track grupo.id) {
+          <section class="space-y-2">
+            @if (grupo.tituloGrupo && !sidebarCollapsed()) {
+              <h2 class="px-2 text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                {{ grupo.tituloGrupo }}
+              </h2>
+            }
+            <div class="space-y-1">
+              @for (item of grupo.itensNavegacao; track item.id) {
+                <a
+                  class="flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent"
+                  [class.bg-accent]="isItemAtivo(item)"
+                  [class.text-accent-foreground]="isItemAtivo(item)"
+                  [routerLink]="item.rota ?? '/'"
+                  [attr.aria-label]="sidebarCollapsed() ? item.titulo : null"
+                  [attr.title]="sidebarCollapsed() ? item.titulo : null"
+                >
+                  <ng-icon [name]="item.icone" size="1rem"></ng-icon>
+                  @if (!sidebarCollapsed()) {
+                    <span>{{ item.titulo }}</span>
+                  }
+                </a>
+              }
+            </div>
+          </section>
+        }
+      </nav>
+    </aside>
+
+    <main class="min-w-0">
+      <header class="flex items-center justify-between border-b border-border bg-card/80 px-6 py-4 backdrop-blur">
+        <div>
+          <p class="text-sm text-muted-foreground">Sistema interno</p>
+          <h2 class="text-base font-semibold">Usuários e atendimento</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button appUiButton variant="ghost" type="button" aria-label="Abrir configurações">
+            <ng-icon name="lucideSettings"></ng-icon>
+          </button>
+        </div>
+      </header>
+
+      <section class="p-6">
+        <router-outlet />
+      </section>
+    </main>
+  </div>
+</div>

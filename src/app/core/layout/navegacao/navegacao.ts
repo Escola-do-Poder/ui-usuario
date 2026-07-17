@@ -1,5 +1,5 @@
-import { GrupoNavegacao } from '../sidebar-conteudo/models/sidebar.interface';
-import { generateId } from '@zard-ui/utils/merge-classes';
+import { GrupoNavegacao } from '../models/sidebar.interface';
+import { generateId } from '@shared/utils/id';
 
 export const Navegacao: GrupoNavegacao[] = [
   {
