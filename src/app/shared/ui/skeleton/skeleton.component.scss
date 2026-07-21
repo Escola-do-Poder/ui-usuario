@@ -1,0 +1,14 @@
+.ui-skeleton {
+  display: inline-block;
+  min-width: 1rem;
+  min-height: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--muted);
+  animation: ui-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ui-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,38 @@
+@use 'app/shared/styles/mixins' as mixins;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.ui-quick-links {
+  @include mixins.surface();
+  align-self: start;
+
+  &__title {
+    margin: 0 0 1.25rem;
+    color: var(--color-foreground);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  &__details {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 1.5rem;
+  }
+
+  &__label {
+    margin: 0;
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  &__hint {
+    margin: 0;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}

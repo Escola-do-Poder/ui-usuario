@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
     RouterLink,
   ],
   templateUrl: './card-navegacao.component.html',
-  styleUrl: './card-navegacao.component.css',
+  styleUrl: './card-navegacao.component.scss',
 })
 export class CardNavegacaoComponent {
   public rotaNavegacao = input.required<string>();

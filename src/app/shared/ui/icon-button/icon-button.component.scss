@@ -1,0 +1,49 @@
+.ui-icon-button {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--input);
+  border-radius: 0.625rem;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) ease-out,
+    border-color var(--motion-fast) ease-out,
+    color var(--motion-fast) ease-out,
+    box-shadow var(--motion-fast) ease-out,
+    opacity var(--motion-fast) ease-out;
+}
+
+.ui-icon-button--primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ui-icon-button--ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.ui-icon-button--destructive {
+  border-color: color-mix(in oklch, var(--destructive) 70%, var(--input));
+  color: var(--destructive);
+}
+
+.ui-icon-button--destructive:hover {
+  background: var(--destructive-soft);
+}
+
+.ui-icon-button[disabled],
+.ui-icon-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.58;
+  pointer-events: none;
+}

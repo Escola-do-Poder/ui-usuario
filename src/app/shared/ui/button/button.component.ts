@@ -1,10 +1,20 @@
-import { Directive, booleanAttribute, input } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  Renderer2,
+  booleanAttribute,
+  inject,
+  input,
+} from '@angular/core';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'success';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
-@Directive({
+@Component({
   selector: 'button[appUiButton], a[appUiButton]',
+  templateUrl: './button.component.html',
+  styleUrl: './button.component.scss',
   host: {
     class: 'ui-button',
     '[class.ui-button--primary]': `variant() === 'primary'`,
@@ -21,10 +31,25 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
   },
 })
 export class UiButtonComponent {
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly renderer = inject(Renderer2);
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly variant = input<ButtonVariant>('primary');
   readonly size = input<ButtonSize>('md');
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
+
+  constructor() {
+    const unlisten = this.renderer.listen(
+      this.elementRef.nativeElement,
+      'click',
+      (event: Event) => this.preventDisabledActivation(event),
+      { capture: true },
+    );
+
+    this.destroyRef.onDestroy(unlisten);
+  }
 
   preventDisabledActivation(event: Event): void {
     if (this.loading() || this.disabled()) {

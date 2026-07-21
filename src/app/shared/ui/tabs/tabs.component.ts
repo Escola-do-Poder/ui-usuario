@@ -9,6 +9,7 @@ export interface UiTab {
 @Component({
   selector: 'app-ui-tabs',
   templateUrl: './tabs.component.html',
+  styleUrl: './tabs.component.scss',
 })
 export class UiTabsComponent {
   readonly tabs = input<readonly UiTab[]>([]);

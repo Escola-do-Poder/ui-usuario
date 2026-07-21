@@ -1,6 +1,6 @@
 <div class="ui-form-field" [class.ui-form-field--invalid]="invalid()">
-  <ng-content select="label" />
-  <ng-content select="[appUiControl]" />
-  <ng-content select="[appUiDescription]" />
-  <ng-content select="[appUiMessage]" />
+  <div class="ui-form-field__label"><ng-content select="label" /></div>
+  <div class="ui-form-field__control"><ng-content select="[appUiControl]" /></div>
+  <div class="ui-form-field__description"><ng-content select="[appUiDescription]" /></div>
+  <div class="ui-form-field__message"><ng-content select="[appUiMessage]" /></div>
 </div>

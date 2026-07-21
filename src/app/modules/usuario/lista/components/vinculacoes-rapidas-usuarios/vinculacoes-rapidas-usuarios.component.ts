@@ -8,7 +8,7 @@ import { UiSelectComponent } from '../../../../../shared/ui/select/select.compon
   selector: 'app-vinculacoes-rapidas-usuarios',
   imports: [UiFormFieldComponent, UiSelectComponent],
   templateUrl: './vinculacoes-rapidas-usuarios.component.html',
-  styleUrl: './vinculacoes-rapidas-usuarios.component.css',
+  styleUrl: './vinculacoes-rapidas-usuarios.component.scss',
 })
 export class VinculacoesRapidasUsuariosComponent {
   private readonly _usuariosService = inject(UsuarioService);

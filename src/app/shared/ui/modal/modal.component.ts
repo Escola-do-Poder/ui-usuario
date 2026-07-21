@@ -4,6 +4,7 @@ import { Component, ElementRef, booleanAttribute, effect, inject, input, output,
 @Component({
   selector: 'app-ui-modal',
   templateUrl: './modal.component.html',
+  styleUrl: './modal.component.scss',
 })
 export class UiModalComponent {
   readonly open = input(false, { transform: booleanAttribute });

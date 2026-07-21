@@ -1,4 +1,4 @@
-<section class="ui-form-section">
+<section class="ui-user-table-panel">
   <app-data-table-toolbar>
     <h2 class="ui-table-toolbar__title">Usuários</h2>
     <button appUiButton variant="ghost" size="sm" type="button" (click)="recarregarUsuarios()">Recarregar</button>
@@ -46,7 +46,7 @@
                       [routerLink]="'/usuarios-perfis/' + usuario.id"
                       aria-label="Detalhar usuário"
                     >
-                      <ng-icon name="lucideUserSearch" size="1.125rem"></ng-icon>
+                      <ng-icon appUiButtonIcon name="lucideUserSearch" size="1.125rem"></ng-icon>
                     </a>
                     <a
                       appUiButton
@@ -55,7 +55,7 @@
                       [routerLink]="'/usuarios-perfis/' + usuario.id + '/editar'"
                       aria-label="Editar usuário"
                     >
-                      <ng-icon name="lucideUserPen" size="1.125rem"></ng-icon>
+                      <ng-icon appUiButtonIcon name="lucideUserPen" size="1.125rem"></ng-icon>
                     </a>
                     <button
                       appUiButton
@@ -65,7 +65,7 @@
                       (click)="excluirUsuario(usuario.id)"
                       aria-label="Deletar usuário"
                     >
-                      <ng-icon name="lucideTrash2" size="1.125rem"></ng-icon>
+                      <ng-icon appUiButtonIcon name="lucideTrash2" size="1.125rem"></ng-icon>
                     </button>
                   </div>
                 </td>

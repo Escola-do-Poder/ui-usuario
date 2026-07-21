@@ -11,7 +11,8 @@
       "schematics": {
         "@schematics/angular:component": {
           "type": "component",
-          "addTypeToClassName": true
+          "addTypeToClassName": true,
+          "style": "scss"
         },
         "@schematics/angular:directive": {
           "type": "directive",
@@ -52,6 +53,11 @@
                 "input": "public"
               }
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src"
+              ]
+            },
             "styles": [
               "src/styles.css"
             ]

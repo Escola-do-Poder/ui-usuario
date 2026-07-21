@@ -10,7 +10,7 @@ import { DetalharUsuario } from '../detalhar/detalhar-usuario.component';
     FormularioUsuario,
   ],
   templateUrl: './editar-usuario.component.html',
-  styleUrl: './editar-usuario.component.css',
+  styleUrl: './editar-usuario.component.scss',
 })
 export class EditarUsuario extends DetalharUsuario {
   private _router = inject(Router);

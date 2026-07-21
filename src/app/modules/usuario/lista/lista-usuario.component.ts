@@ -26,7 +26,7 @@ import { UiInputDirective } from '../../../shared/ui/input/input.directive';
     VinculacoesRapidasUsuariosComponent,
   ],
   templateUrl: './lista-usuario.component.html',
-  styleUrl: './lista-usuario.component.css',
+  styleUrl: './lista-usuario.component.scss',
   viewProviders: [provideIcons({ lucidePlus, lucideUsers })],
 })
 export class ListaUsuario {

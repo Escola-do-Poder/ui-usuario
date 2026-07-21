@@ -10,7 +10,7 @@ import { UiInputDirective } from '../../../shared/ui/input/input.directive';
   selector: 'app-formulario-usuario',
   imports: [ReactiveFormsModule, UiButtonComponent, UiFormFieldComponent, UiInputDirective],
   templateUrl: './formulario-usuario.component.html',
-  styleUrl: './formulario-usuario.component.css',
+  styleUrl: './formulario-usuario.component.scss',
 })
 export class FormularioUsuario implements OnInit {
   readonly modoFormulario = input.required<ModoFormulario>();

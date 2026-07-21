@@ -1,0 +1,12 @@
+@use 'app/shared/styles/mixins' as mixins;
+
+.ui-filter-bar {
+  @include mixins.surface(1rem);
+}
+
+.ui-filter-bar__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}

@@ -26,7 +26,7 @@ import { EmptyStateComponent } from '../../../../../shared/components/empty-stat
     RouterLink,
   ],
   templateUrl: './tabela-usuarios.component.html',
-  styleUrl: './tabela-usuarios.component.css',
+  styleUrl: './tabela-usuarios.component.scss',
   viewProviders: [provideIcons({ lucideTrash2, lucideUserPen, lucideUserSearch })],
 })
 export class TabelaUsuariosComponent {

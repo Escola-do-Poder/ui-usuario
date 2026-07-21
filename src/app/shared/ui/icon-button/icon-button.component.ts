@@ -6,6 +6,7 @@ type IconButtonType = 'button' | 'submit' | 'reset';
 @Component({
   selector: 'app-ui-icon-button',
   templateUrl: './icon-button.component.html',
+  styleUrl: './icon-button.component.scss',
 })
 export class UiIconButtonComponent {
   readonly variant = input<IconButtonVariant>('ghost');

@@ -1,0 +1,45 @@
+.ui-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.ui-empty-state__icon:empty,
+.ui-empty-state__actions:empty {
+  display: none;
+}
+
+.ui-empty-state__icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  margin-bottom: 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.ui-empty-state__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ui-empty-state__description {
+  max-width: 42rem;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ui-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}

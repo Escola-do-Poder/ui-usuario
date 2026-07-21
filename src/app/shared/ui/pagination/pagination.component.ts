@@ -3,6 +3,7 @@ import { Component, input, output } from '@angular/core';
 @Component({
   selector: 'app-ui-pagination',
   templateUrl: './pagination.component.html',
+  styleUrl: './pagination.component.scss',
 })
 export class UiPaginationComponent {
   readonly page = input(1);

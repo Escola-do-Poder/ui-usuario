@@ -19,14 +19,15 @@ import {
 } from '@ng-icons/lucide';
 import { filter, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import packageJson from '../../../../../package.json';
 import { GrupoNavegacao, ItemNavegacao } from '../models/sidebar.interface';
 import { Navegacao } from '../navegacao/navegacao';
-import { UiButtonComponent } from '../../../shared/ui/button/button.component';
+import { UiButtonComponent } from '@shared/ui/button/button.component';
 
 @Component({
   selector: 'app-shell',
   imports: [RouterOutlet, RouterLink, NgIcon, UiButtonComponent],
-  styleUrl: './app-shell.component.css',
+  styleUrl: './app-shell.component.scss',
   templateUrl: './app-shell.component.html',
   viewProviders: [
     provideIcons({
@@ -48,6 +49,8 @@ import { UiButtonComponent } from '../../../shared/ui/button/button.component';
   ],
 })
 export class AppShellComponent {
+  public readonly currentYear = new Date().getFullYear();
+  public readonly appVersion = packageJson.version;
   public readonly sidebarCollapsed = signal(false);
   public readonly mobileSidebarOpen = signal(false);
   public readonly userMenuOpen = signal(false);

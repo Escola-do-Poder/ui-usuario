@@ -9,7 +9,7 @@ import { Usuario } from '../models/usuario';
     FormularioUsuario,
   ],
   templateUrl: './detalhar-usuario.component.html',
-  styleUrl: './detalhar-usuario.component.css',
+  styleUrl: './detalhar-usuario.component.scss',
 })
 export class DetalharUsuario implements OnInit {
   public usuario = signal<Usuario>({

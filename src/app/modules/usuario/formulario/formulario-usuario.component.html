@@ -1,4 +1,4 @@
-<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()" class="ui-form-section ui-user-form">
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()" class="ui-user-form">
   <div class="ui-user-form__grid">
     <app-ui-form-field [invalid]="!!formulario.get('nome')?.touched && !!formulario.get('nome')?.invalid">
       <label for="nome">Nome completo <span aria-hidden="true">*</span></label>

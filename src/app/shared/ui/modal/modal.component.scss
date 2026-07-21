@@ -1,0 +1,19 @@
+.ui-dialog {
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+
+.ui-dialog::backdrop {
+  background: rgb(15 23 42 / 0.42);
+}
+
+.ui-dialog__surface {
+  padding: 1.5rem;
+}

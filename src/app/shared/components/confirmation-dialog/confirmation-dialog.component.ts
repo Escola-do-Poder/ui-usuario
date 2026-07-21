@@ -6,6 +6,7 @@ import { UiModalComponent } from '../../ui/modal/modal.component';
   selector: 'app-confirmation-dialog',
   imports: [UiButtonComponent, UiModalComponent],
   templateUrl: './confirmation-dialog.component.html',
+  styleUrl: './confirmation-dialog.component.scss',
 })
 export class ConfirmationDialogComponent {
   readonly open = input(false, { transform: booleanAttribute });

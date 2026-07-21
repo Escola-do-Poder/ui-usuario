@@ -10,7 +10,7 @@ import { FormGroup } from '@angular/forms';
     FormularioUsuario,
   ],
   templateUrl: './cadastrar-usuario.component.html',
-  styleUrl: './cadastrar-usuario.component.css',
+  styleUrl: './cadastrar-usuario.component.scss',
 })
 export class CadastrarUsuario {
   private _usuarioService = inject(UsuarioService);

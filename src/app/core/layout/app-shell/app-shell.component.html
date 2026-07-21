@@ -28,7 +28,7 @@
         [attr.aria-expanded]="!sidebarCollapsed()"
         [attr.aria-label]="sidebarCollapsed() ? 'Expandir navegação' : 'Recolher navegação'"
       >
-        <ng-icon name="lucidePanelLeft" size="1.125rem"></ng-icon>
+        <ng-icon appUiButtonIcon name="lucidePanelLeft" size="1.125rem"></ng-icon>
       </button>
     </div>
 
@@ -93,7 +93,7 @@
           [attr.aria-expanded]="mobileSidebarOpen()"
           (click)="toggleMobileSidebar()"
         >
-          <ng-icon name="lucidePanelLeft" size="1.25rem"></ng-icon>
+          <ng-icon appUiButtonIcon name="lucidePanelLeft" size="1.25rem"></ng-icon>
         </button>
         <div>
           <p class="shell-topbar__eyebrow">Hospital Municipal</p>
@@ -110,7 +110,7 @@
           class="shell-notification"
           aria-label="Notificações, 3 não lidas"
         >
-          <ng-icon name="lucideBell" size="1.25rem"></ng-icon>
+          <ng-icon appUiButtonIcon name="lucideBell" size="1.25rem"></ng-icon>
           <span class="shell-notification__badge" aria-hidden="true">3</span>
         </button>
 
@@ -129,7 +129,7 @@
               <strong>Admin</strong>
               <small>Administrador</small>
             </span>
-            <ng-icon name="lucideChevronDown" size="1rem"></ng-icon>
+            <ng-icon appUiButtonIconEnd name="lucideChevronDown" size="1rem"></ng-icon>
           </button>
 
           @if (userMenuOpen()) {
@@ -157,8 +157,8 @@
     </section>
 
     <footer class="shell-footer">
-      <span>© 2024 Atende+. Todos os direitos reservados.</span>
-      <span>Versão 2.4.1</span>
+      <span>© {{ currentYear }} Atende+. Todos os direitos reservados.</span>
+      <span>Versão {{ appVersion }}</span>
     </footer>
   </main>
 </div>

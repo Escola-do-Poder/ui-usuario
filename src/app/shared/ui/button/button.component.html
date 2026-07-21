@@ -1,0 +1,17 @@
+<span class="ui-button__content">
+  <span class="ui-button__icon ui-button__icon--start">
+    <ng-content select="[appUiButtonIcon]" />
+  </span>
+
+  <span class="ui-button__label">
+    <ng-content />
+  </span>
+
+  <span class="ui-button__icon ui-button__icon--end">
+    <ng-content select="[appUiButtonIconEnd]" />
+  </span>
+</span>
+
+@if (loading()) {
+  <span class="ui-button__spinner" aria-hidden="true"></span>
+}
